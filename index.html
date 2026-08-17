@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für meine Herzdame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f8f2ec;
+    --panel: #fffdfb;
+    --ink: #4a3f38;
+    --ink-soft: #8a7b70;
+    --rose: #ecd3d8;
+    --rose-deep: #c98a9c;
+    --sage: #cfdccb;
+    --sage-deep: #90a888;
+    --gold: #c3a06a;
+    --line: #ddccb8;
+    --error: #b5695f;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(236,211,216,0.35), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(207,220,203,0.35), transparent 45%);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+  }
+
+  .frame{
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 46px 30px;
+    text-align: center;
+  }
+
+  .frame::before{
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+
+  .corner{ position: absolute; width: 46px; height: 46px; }
+  .corner-tl{ top: -1px; left: -1px; }
+  .corner-tr{ top: -1px; right: -1px; transform: scaleX(-1); }
+  .corner-bl{ bottom: -1px; left: -1px; transform: scaleY(-1); }
+  .corner-br{ bottom: -1px; right: -1px; transform: scale(-1,-1); }
+
+  .eyebrow{
+    margin: 0 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  h1{
+    font-family: 'UnifrakturCook', 'EB Garamond', serif;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 18px;
+    line-height: 1.25;
+  }
+
+  .gate-title{ font-size: clamp(30px, 8vw, 38px); }
+  .poem-title{ font-size: clamp(26px, 7vw, 32px); }
+
+  .divider{
+    width: 64px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 26px;
+    position: relative;
+  }
+  .divider::after{
+    content: "❦";
+    position: absolute;
+    top: -11px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--panel);
+    padding: 0 8px;
+    color: var(--rose-deep);
+    font-size: 14px;
+  }
+
+  .hint{
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin: 0 0 24px;
+  }
+
+  input#pw{
+    width: 100%;
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    text-align: center;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: #fffefd;
+    color: var(--ink);
+    margin-bottom: 14px;
+    outline: none;
+  }
+  input#pw:focus{ border-color: var(--rose-deep); }
+
+  button{
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    background: var(--sage);
+    color: #3c4a38;
+    border: 1px solid var(--sage-deep);
+    padding: 10px 28px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  button:hover{ background: #c2d5bd; }
+
+  .error{
+    color: var(--error);
+    font-size: 14px;
+    font-style: italic;
+    margin: 14px 0 0;
+    min-height: 18px;
+  }
+
+  .lang-toggle{
+    display: inline-flex;
+    border: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .lang-toggle button{
+    background: transparent;
+    border: none;
+    padding: 6px 16px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .lang-toggle button.active{
+    background: var(--rose);
+    color: var(--ink);
+  }
+
+  .poem-text p{
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+  .poem-text p:last-child{ margin-bottom: 0; }
+  .poem-text.fade{ opacity: 0; transition: opacity 0.35s ease; }
+
+  .signoff{
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  [hidden]{ display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <div class="frame gate" id="gate">
+    <svg class="corner corner-tl" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+    <svg class="corner corner-tr" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+    <svg class="corner corner-bl" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+    <svg class="corner corner-br" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+
+    <p class="eyebrow">Ein Brief für dich</p>
+    <h1 class="gate-title">Für meine<br>Herzdame</h1>
+    <div class="divider"></div>
+    <p class="hint">Du kennst das Wort.</p>
+    <input id="pw" type="password" placeholder="Passwort" autocomplete="off">
+    <br>
+    <button id="unlock">Öffnen</button>
+    <p class="error" id="error"></p>
+  </div>
+
+  <div class="frame poem" id="poemFrame" hidden>
+    <svg class="corner corner-tl" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+    <svg class="corner corner-tr" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+    <svg class="corner corner-bl" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+    <svg class="corner corner-br" viewBox="0 0 64 64"><path d="M4 44 L4 12 Q4 4 12 4 L44 4" fill="none" stroke="#c3a06a" stroke-width="1.4"/><circle cx="4" cy="4" r="2.6" fill="#c98a9c"/><path d="M14 4 Q20 -3 26 4 Q20 10 14 4 Z" fill="#cfdccb"/></svg>
+
+    <div class="lang-toggle">
+      <button data-lang="de" class="active">DE</button>
+      <button data-lang="en">EN</button>
+    </div>
+
+    <h1 class="poem-title">Für meine Herzdame</h1>
+    <div class="divider"></div>
+    <div class="poem-text" id="poemText"></div>
+    <p class="signoff">— für dich, immer</p>
+  </div>
+
+</div>
+
+<script>
+  const PASSWORD = "gelato";
+
+  const poems = {
+    de: [
+      "Da ist dieses Mädchen, sie ist heiß und süß.",
+      "Ihre Augen sind so, als würde sie die sieben Meere in sich tragen, und doch ertappe ich mich oft dabei, wie ich sie anstarre, als würde ich in die Sterne blicken.",
+      "Ich sage, ihre Lippen sind wie die von Pepper Potts, sie glaubt mir nicht, aber sie hat recht, denn ihr Lächeln ist etwas, das ich so noch nie gesehen habe.",
+      "Sie denkt viel nach, analysiert alles, spricht mit mir in so vielen Sprachen, und ich genieße es, zuzuhören, was ihr Herz sagt.",
+      "Jeder hat gesehen, wie schön sie aussieht, aber ich hatte das Glück zu erfahren, wie schön sie wirklich ist. Diese Magie ist unbeschreiblich; vielleicht ist sie selbst die Magie.",
+      "Also ja, da ist dieses Mädchen, sie ist heiß und süß."
+    ],
+    en: [
+      "There is this girl, she's hot and sweet.",
+      "Her eyes are like she carries the seven seas inside her, yet I often find myself staring at them like I am looking at the stars.",
+      "I say her lips are like Pepper Potts, she doesn't believe me, but she's right because her smile is something I've never seen like before.",
+      "She thinks a lot, analyses everything, talks to me in so many languages, and I enjoy listening to what her heart says.",
+      "Everyone has seen how beautiful she looks, but I was lucky enough to know how beautiful she is. That magic is ineffable; perhaps she herself is magic.",
+      "So yeah, there is this girl, she's hot and sweet."
+    ]
+  };
+
+  const gate = document.getElementById('gate');
+  const poemFrame = document.getElementById('poemFrame');
+  const poemText = document.getElementById('poemText');
+  const errorEl = document.getElementById('error');
+  const pwInput = document.getElementById('pw');
+
+  function renderPoem(lang){
+    poemText.innerHTML = poems[lang].map(line => `<p>${line}</p>`).join('');
+  }
+
+  function unlock(){
+    const value = pwInput.value.trim().toLowerCase();
+    if(value === PASSWORD){
+      errorEl.textContent = '';
+      gate.hidden = true;
+      renderPoem('de');
+      poemFrame.hidden = false;
+    } else {
+      errorEl.textContent = "Das war's nicht ganz — versuch's nochmal.";
+    }
+  }
+
+  document.getElementById('unlock').addEventListener('click', unlock);
+  pwInput.addEventListener('keydown', e => { if(e.key === 'Enter') unlock(); });
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      poemText.classList.add('fade');
+      setTimeout(() => {
+        renderPoem(btn.dataset.lang);
+        poemText.classList.remove('fade');
+      }, 220);
+    });
+  });
+</script>
+
+</body>
+</html>
